@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; frame-src 'self' about:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Responsive Images Explorer</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="srcset.js"></script>
+<script defer src="measure.js"></script>
+<script defer src="app.js"></script>
+<header><div class="row">
+  <h1><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#3046d4"/><circle cx="11" cy="11" r="3" fill="#9ff8dc"/><path fill="white" d="M5 25L12 16L16 20L22 11L30 25Z"/></svg>Responsive Images Explorer</h1>
+  <div class="actions"><a href="https://html.spec.whatwg.org/multipage/images.html" target="_blank" rel="noopener">Standard ↗</a><button id="share">Copy link</button></div>
+</div></header>
+<main>
+<div id="notice" role="status" hidden></div>
+<section id="inputs">
+ <div class="row"><h2>Image attributes</h2><select id="samples" aria-label="Examples"><option value="">Examples…</option></select></div>
+ <label>src<input id="src" type="text" spellcheck="false" autocomplete="off" placeholder="Optional fallback"></label>
+ <label>srcset<textarea id="srcset" rows="4" spellcheck="false" placeholder="small.jpg 480w, large.jpg 960w"></textarea></label>
+ <label>sizes<textarea id="sizes" rows="2" spellcheck="false" placeholder="100vw"></textarea></label>
+ <div>
+  <div class="range"><label for="viewport">Viewport</label><input type="range" id="viewport" min="240" max="2560" step="1"><input type="number" min="240" max="2560" id="width" aria-label="Viewport width"><span>px</span></div>
+  <div class="range"><label for="density">Pixel ratio</label><input type="range" id="density" min="0.5" max="4" step="0.05"><input type="number" min="0.5" max="4" step="0.05" id="dpr" aria-label="Simulated device pixel ratio"><span>×</span></div>
+ </div>
+</section>
+<section id="results">
+ <div class="row"><h2>Source size</h2><strong id="slot"></strong></div>
+ <div class="stage">
+   <svg id="art" viewBox="0 0 410 110" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Source size relative to viewport width">
+     <rect width="410" height="110" fill="#b3e2f6"/>
+     <circle cx="300" cy="34" r="22" fill="#fff2b4"/>
+     <path d="M0 87L65 30L109 62L167 10L253 76L305 54L410 96V110H0Z" fill="#6a8ac8"/>
+     <path d="M136 38L167 10L203 38L178 31L161 36L155 30Z" fill="#fff"/>
+     <path d="M0 87L80 55L171 94L225 81L246 89L310 59L365 80L410 62V110H0Z" fill="#355c92"/>
+     <path d="M0 74Q70 86 100 101L210 106Q340 96 410 71V110H0Z" fill="#183756"/>
+     <path d="M95 94H322L246 110H120Z" fill="#86c4d4"/>
+     <path d="M138 99H245M185 105H280M265 97H294" stroke="white" stroke-width="1.5"/>
+   </svg>
+ </div>
+ <div class="row summary"><span id="ratio"></span><span id="target"></span></div>
+ <div class="comparison">
+  <div><h3 id="model-label">Model</h3><strong id="model"></strong><p id="reason"></p></div>
+  <div><h3 id="native-label">Browser</h3><strong id="native"></strong><p id="measurement"></p></div>
+ </div>
+ <p class="note">The model picks the lowest density at or above the simulated ratio, or the largest available. The browser chooses at its own pixel ratio. <button id="actual">Use browser ratio</button></p>
+</section>
+<section class="wide">
+ <div class="row"><h2>Image candidates</h2><span id="total"></span></div>
+ <p id="warning" hidden></p>
+ <div class="scroll"><table><thead><tr><th>Source</th><th>Descriptor</th><th>Effective density</th><th>Selection</th></tr></thead><tbody id="rows"></tbody></table></div>
+ <p class="note">Select a source to highlight its attribute text. Width descriptors divide by the source size. Density descriptors apply directly.</p>
+</section>
+<section><h2>Size conditions</h2><ol id="steps"></ol></section>
+<section><h2>Compare viewport widths</h2><p id="subtitle" class="note"></p><div id="widths"></div></section>
+<footer class="wide">Runs locally. No user URLs fetched. Copied links contain all three attributes. <details><summary>How the browser test works</summary><p>A hidden viewport at the selected width and a fixed 800 px height loads generated SVG images with the parsed descriptors. The browser choice comes from currentSrc. A second SVG gives a rounded source size from naturalWidth. Tests use eager loading, so the model skips auto. The condition trace models common lengths and media queries. Browser behavior may differ for invalid markup, unusual CSS syntax and cached images.</p></details></footer>
+</main>
+</html>
