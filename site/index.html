@@ -11,7 +11,7 @@
 <script defer src="measure.js"></script>
 <script defer src="app.js"></script>
 <a class="skip" href="#main">Skip to content</a>
-<header>
+<header class="site-header">
 	<nav class="site-nav" aria-label="sirre.al">
 		<ul>
 			<li><b><a class="globe" href="https://sirre.al/" rel="home">sirre.al</a></b></li>
@@ -20,11 +20,12 @@
 			<li><a href="https://sirre.al/fun/">Fun</a></li>
 		</ul>
 	</nav>
-	<hr>
+	<h1 id="tool-title">Responsive Images Explorer</h1>
+	<div class="site-actions">
+		<button id="share">Copy link</button>
+	</div>
 </header>
-<main id="main" tabindex="-1">
-<h1>Responsive Images Explorer</h1>
-<div class="actions"><a href="https://html.spec.whatwg.org/multipage/images.html" target="_blank" rel="noopener">Standard ↗</a><button id="share">Copy link</button></div>
+<main id="main" tabindex="-1" aria-labelledby="tool-title">
 <div id="notice" role="status" hidden></div>
 <section id="inputs">
  <div class="row"><h2>Image attributes</h2><select id="samples" aria-label="Examples"><option value="">Examples…</option></select></div>
@@ -65,6 +66,6 @@
 </section>
 <section><h2>Size conditions</h2><ol id="steps"></ol></section>
 <section><h2>Compare viewport widths</h2><p id="subtitle" class="note"></p><div id="widths"></div></section>
-<footer class="wide">Runs locally. No user URLs fetched. Copied links contain all three attributes. <details><summary>How the browser test works</summary><p>A hidden viewport at the selected width and a fixed 800 px height loads generated SVG images with the parsed descriptors. The browser choice comes from currentSrc. A second SVG gives a rounded source size from naturalWidth. Tests use eager loading, so the model skips auto. The condition trace models common lengths and media queries. Browser behavior may differ for invalid markup, unusual CSS syntax and cached images.</p></details></footer>
+<footer class="wide">Runs locally. No user URLs fetched. Copied links contain all three attributes. <a href="https://html.spec.whatwg.org/multipage/images.html" target="_blank" rel="noopener">HTML Standard ↗</a> <details><summary>How the browser test works</summary><p>A hidden viewport at the selected width and a fixed 800 px height loads generated SVG images with the parsed descriptors. The browser choice comes from currentSrc. A second SVG gives a rounded source size from naturalWidth. Tests use eager loading, so the model skips auto. The condition trace models common lengths and media queries. Browser behavior may differ for invalid markup, unusual CSS syntax and cached images.</p></details></footer>
 </main>
 </html>

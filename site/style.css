@@ -11,19 +11,17 @@ main {
   gap: 1rem 2rem;
 }
 
-h1, .actions, .wide, #notice { grid-column: 1 / -1; }
-h1 { margin-bottom: 0; }
+.wide, #notice { grid-column: 1 / -1; }
 h2, h3, p { margin: 0; }
 h3 { font-size: 1.25rem; }
 section { min-width: 0; }
 footer, .wide, .wide ~ section { border-top: 1px solid var(--line); padding-block: 0.75rem; }
-.row, .actions {
+.row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem 0.9rem;
 }
-.actions { justify-content: center; font-size: 1rem; }
 .row { justify-content: space-between; }
 .note, details { margin-top: 0.6rem; }
 summary { cursor: pointer; }
