@@ -30,6 +30,14 @@ async function run(engine) {
     await page.selectOption('#samples','5');
     await page.waitForSelector('.native');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth),360);
+    const values = ['example.jpg','large.jpg 800w','50vw','800','2'];
+    const link = page.url() + '#' + encodeURIComponent(JSON.stringify(values));
+    await page.goto(link);
+    await page.waitForFunction(() => document.querySelector('#src').value === 'example.jpg');
+    await page.locator('.skip').press('Enter');
+    assert.equal(await page.evaluate(() => document.activeElement.id),'main');
+    assert.equal(page.url(),link);
+    assert.equal(await page.inputValue('#src'),'example.jpg');
     assert.deepEqual(errors,[]);
     console.log(engine, 'passed');
   } finally {

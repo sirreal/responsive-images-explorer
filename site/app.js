@@ -130,6 +130,11 @@ function load([src,set,sizes,width,dpr]) {
   notice('');
   update();
 }
+// The URL fragment stores the shared example.
+document.querySelector('.skip').onclick = event => {
+  event.preventDefault();
+  $('main').focus();
+};
 $('samples').onchange = () => { if ($('samples').value) load(presets[+$('samples').value].slice(1)); };
 for (const id of ['src','srcset','sizes','viewport','density']) $(id).oninput = changed;
 for (const [id,to] of [['width','viewport'],['dpr','density']]) $(id).onchange = () => {
