@@ -10,6 +10,23 @@ The browser runs an eager image in a hidden viewport of the selected width and a
 
 The diagram illustrates the declared size relative to the viewport. Actual layout depends on the document. The model skips `auto` for eager images and defaults to 100vw. Try the auto example across browsers. Invalid markup, CSS escapes, complex math or unsupported media syntax can also produce different results. Rebuilt candidates cannot reproduce the original cache state, response formats, network, malformed URLs or preload behavior. This version examines a single image, without picture sources.
 
+## Layout
+
+- `site/` holds the published files. `sf.jsonc` tells Spacefast to publish only this folder, with no build or install step.
+- `tests/` holds the unit tests and the browser checks.
+
 ## Tests
 
-Run `node --test` for the parser and sizing tests. With Playwright and its browsers installed, run `node tools/check-ui.cjs` and `node tools/check-browser.cjs`. Pass a web-platform-tests checkout as an argument to the latter to compare the first accepted URL in the srcset fixtures.
+Run `node --test` from the repository root for the parser and sizing tests. They use only built-in modules. GitHub Actions runs them on every push to `main` and every pull request.
+
+The browser checks drive Chromium, Firefox and WebKit through Playwright:
+
+```sh
+cd tests
+npm ci
+npx playwright install
+node check-ui.cjs
+node check-browser.cjs
+```
+
+Pass a web-platform-tests checkout as an argument to `check-browser.cjs` to compare the first accepted URL in the srcset fixtures.
