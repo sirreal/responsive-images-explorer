@@ -5,15 +5,27 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; frame-src 'self' about:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Responsive Images Explorer</title>
+<link rel="stylesheet" href="sirreal.css">
 <link rel="stylesheet" href="style.css">
 <script defer src="srcset.js"></script>
 <script defer src="measure.js"></script>
 <script defer src="app.js"></script>
-<header><div class="row">
-  <h1><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#3046d4"/><circle cx="11" cy="11" r="3" fill="#9ff8dc"/><path fill="white" d="M5 25L12 16L16 20L22 11L30 25Z"/></svg>Responsive Images Explorer</h1>
-  <div class="actions"><a href="https://html.spec.whatwg.org/multipage/images.html" target="_blank" rel="noopener">Standard ↗</a><button id="share">Copy link</button></div>
-</div></header>
-<main>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+	<nav class="site-nav" aria-label="sirre.al">
+		<ul>
+			<li><b><a class="globe" href="https://sirre.al/" rel="home">sirre.al</a></b></li>
+			<li><a href="https://sirre.al/about/">About</a></li>
+			<li><a href="https://sirre.al/tools/">Tools</a></li>
+			<li><a href="https://sirre.al/fun/">Fun</a></li>
+		</ul>
+	</nav>
+	<h1 id="tool-title">Responsive Images Explorer</h1>
+	<div class="site-actions">
+		<button id="share">Copy link</button>
+	</div>
+</header>
+<main id="main" tabindex="-1" aria-labelledby="tool-title">
 <div id="notice" role="status" hidden></div>
 <section id="inputs">
  <div class="row"><h2>Image attributes</h2><select id="samples" aria-label="Examples"><option value="">Examples…</option></select></div>
@@ -47,13 +59,13 @@
  <p class="note">The model picks the lowest density at or above the simulated ratio, or the largest available. The browser chooses at its own pixel ratio. <button id="actual">Use browser ratio</button></p>
 </section>
 <section class="wide">
- <div class="row"><h2>Image candidates</h2><span id="total"></span></div>
+ <div class="row"><h2 id="candidates">Image candidates</h2><span id="total"></span></div>
  <p id="warning" hidden></p>
- <div class="scroll"><table><thead><tr><th>Source</th><th>Descriptor</th><th>Effective density</th><th>Selection</th></tr></thead><tbody id="rows"></tbody></table></div>
+ <div class="scroll" role="region" aria-labelledby="candidates" tabindex="0"><table><thead><tr><th>Source</th><th>Descriptor</th><th>Effective density</th><th>Selection</th></tr></thead><tbody id="rows"></tbody></table></div>
  <p class="note">Select a source to highlight its attribute text. Width descriptors divide by the source size. Density descriptors apply directly.</p>
 </section>
 <section><h2>Size conditions</h2><ol id="steps"></ol></section>
 <section><h2>Compare viewport widths</h2><p id="subtitle" class="note"></p><div id="widths"></div></section>
-<footer class="wide">Runs locally. No user URLs fetched. Copied links contain all three attributes. <details><summary>How the browser test works</summary><p>A hidden viewport at the selected width and a fixed 800 px height loads generated SVG images with the parsed descriptors. The browser choice comes from currentSrc. A second SVG gives a rounded source size from naturalWidth. Tests use eager loading, so the model skips auto. The condition trace models common lengths and media queries. Browser behavior may differ for invalid markup, unusual CSS syntax and cached images.</p></details></footer>
+<footer class="wide">Runs locally. No user URLs fetched. Copied links contain all three attributes. <a href="https://html.spec.whatwg.org/multipage/images.html" target="_blank" rel="noopener">HTML Standard ↗</a> <details><summary>How the browser test works</summary><p>A hidden viewport at the selected width and a fixed 800 px height loads generated SVG images with the parsed descriptors. The browser choice comes from currentSrc. A second SVG gives a rounded source size from naturalWidth. Tests use eager loading, so the model skips auto. The condition trace models common lengths and media queries. Browser behavior may differ for invalid markup, unusual CSS syntax and cached images.</p></details></footer>
 </main>
 </html>
