@@ -1,0 +1,11 @@
+{
+	"$schema": "https://spacefast.com/schemas/sf.json",
+	// Publish only the site. No build or install step.
+	"build": {
+		"outputDirectory": "site"
+	},
+	"meta": {
+		"title": "Responsive Images Explorer",
+		"description": "Edit an image's src, srcset and sizes, then compare a model of candidate selection with the image the browser actually picks at a chosen viewport width and device pixel ratio."
+	}
+}
